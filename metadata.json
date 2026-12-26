@@ -1,0 +1,8 @@
+{
+  "name": "PinkyPant",
+  "description": "A pink storefront and admin dashboard for selling shoes and fashion for women and men.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

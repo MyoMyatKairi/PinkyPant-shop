@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Bodoni Moda", "Noto Sans Myanmar", Didot, Georgia, serif;
+  --font-sans: "DM Sans", "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+
+  --color-pink: #D6246E;
+  --color-pink-deep: #B0185A;
+  --color-petal: #F9C6D9;
+  --color-blush: #FDF1F5;
+  --color-ink: #2B0F1C;
+  --color-muted: #6F4A5B;
+  --color-line: #F3D3DF;
+
+  /* "Fitting-room mirror" arch shared by the hero doors and product photos */
+  --radius-arch: 999px 999px 1rem 1rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+    /* a lower optical size keeps Bodoni's hairlines from breaking up on screen */
+    font-variation-settings: "opsz" 24;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pink);
+    outline-offset: 3px;
+  }
+
+  /* Burmese stacks marks above and below the line and needs the extra room */
+  [lang="my"] {
+    line-height: 1.9;
+  }
+}
+
+/* Burmese is taller than Latin: loosen the tight headline spacing and size it down.
+   Unlayered on purpose so it wins over the leading-* and text-* utilities. */
+:lang(my) :is(h1, h2, h3) {
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+
+:lang(my) h1 {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+}
+
+.ticker {
+  animation: ticker 40s linear infinite;
+}
+
+.ticker:hover {
+  animation-play-state: paused;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ticker {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
