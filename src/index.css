@@ -11,9 +11,6 @@
   --color-ink: #2B0F1C;
   --color-muted: #6F4A5B;
   --color-line: #F3D3DF;
-
-  /* "Fitting-room mirror" arch shared by the hero doors and product photos */
-  --radius-arch: 999px 999px 1rem 1rem;
 }
 
 @layer base {

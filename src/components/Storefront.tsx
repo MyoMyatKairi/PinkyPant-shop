@@ -143,8 +143,8 @@ export function Storefront({
               transition={{ duration: 0.8, delay: i * 0.15, ease: [0.16, 1, 0.3, 1] }}
               className={`group w-full max-w-[260px] justify-self-center mt-6 lg:mt-0 lg:row-start-1 cursor-pointer ${door.place}`}
             >
-              <span className="block aspect-[3/4] p-2 bg-white rounded-arch">
-                <img src={door.image} alt={door.alt} className="w-full h-full object-cover rounded-arch" />
+              <span className="block aspect-[3/4] p-2 bg-white rounded-2xl">
+                <img src={door.image} alt={door.alt} className="w-full h-full object-cover rounded-xl" />
               </span>
               <span className="mt-3 inline-block font-serif text-2xl border-b-2 border-ink group-hover:text-pink group-hover:border-pink transition-colors">
                 {t(door.label)}
